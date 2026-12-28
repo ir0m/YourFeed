@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hmac
+import os
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -47,6 +49,15 @@ def same_origin(request: Request) -> bool:
 
 @app.middleware("http")
 async def guard(request: Request, call_next):
+    proxy_token = os.environ.get("FEED_PROXY_TOKEN", "")
+    require_token = os.environ.get("REQUIRE_PROXY_TOKEN") == "1"
+    if (proxy_token or require_token) and not (request.method == "GET" and request.url.path == "/health"):
+        valid_secret = (len(proxy_token) >= 32 and proxy_token.isascii()
+                        and proxy_token.isprintable() and not any(c.isspace() for c in proxy_token))
+        supplied = request.headers.getlist("x-irom-token")
+        if not valid_secret or len(supplied) != 1 or not hmac.compare_digest(supplied[0], proxy_token):
+            return JSONResponse(status_code=401, content={"detail": "passkey_gateway_required"},
+                                headers={"Cache-Control": "no-store"})
     if request.url.path.startswith("/v1/") and not same_origin(request):
         return JSONResponse(status_code=403, content={"detail": "cross-origin request"})
     if int(request.headers.get("Content-Length") or 0) > MAX_BODY_BYTES:

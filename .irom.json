@@ -1,0 +1,37 @@
+{
+  "org": "personal",
+  "theme": "navy",
+  "adapter": "feed",
+  "snapshot": {
+    "id": "navy",
+    "name": "紺",
+    "radius": 8,
+    "light": {
+      "bg": "#ffffff",
+      "surface": "#f6f8fb",
+      "raised": "#e8eef7",
+      "border": "#dbe2ed",
+      "fg": "#14243c",
+      "muted": "#58677c",
+      "accent": "#1d3f72",
+      "accent-fg": "#ffffff",
+      "secondary": "#345986"
+    },
+    "dark": {
+      "bg": "#0d1421",
+      "surface": "#131f33",
+      "raised": "#1e304a",
+      "border": "#32435e",
+      "fg": "#ebf1fa",
+      "muted": "#a9b7cc",
+      "accent": "#99bff5",
+      "accent-fg": "#081729",
+      "secondary": "#a7c7ef"
+    }
+  },
+  "style_hash": "9df1d10b0a2a9694291f660c582c8481a2a94745b3e84d6d1fabdb2e72d98a29",
+  "shared": {
+    "web/src/irom-ui.css": "132211043cd67eeeff7615c165600fe8a3b8ebe6c1e3eb422c638bee9e31f99a",
+    "docs/IROM.md": "2c65de89311b7001b92a9259e8f3af8ad6385367a7ce4b60714dd14b85b547c2"
+  }
+}

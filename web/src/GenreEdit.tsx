@@ -127,7 +127,7 @@ export default function GenreEdit({ id }: { id: string }) {
     <form onSubmit={save}>
       <div className="group">
         <label className="field"><span>名前</span>
-          <input className="text" required maxLength={40} value={form.name} onChange={set('name')} />
+          <input className="text ir-field" required maxLength={40} value={form.name} onChange={set('name')} />
         </label>
         <div className="field" role="radiogroup" aria-labelledby="latest-label"><span id="latest-label">新しさ</span>
           <span className="segments">
@@ -203,7 +203,7 @@ export default function GenreEdit({ id }: { id: string }) {
       </div>
 
       <div className="actions">
-        <button type="submit" className="primary" disabled={saving}>{saving ? '保存中' : '保存'}</button>
+        <button type="submit" className="primary ir-action" disabled={saving}>{saving ? '保存中' : '保存'}</button>
         <span className="message" role="status">{message}</span>
         {!isNew && <button type="button" className="danger" onClick={() => void remove()}>削除</button>}
       </div>

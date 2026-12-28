@@ -288,7 +288,7 @@ export default function Settings() {
             </select>
           </label>
           <label className="field"><span>モデル</span>
-            <input className="text" spellCheck={false} value={backend.model}
+            <input className="text ir-field" spellCheck={false} value={backend.model}
               placeholder={data.default_models[backend.provider] ?? ''}
               onChange={(event) => editBackend(index, { model: event.target.value }, false)}
               onBlur={blur('ai')} onKeyDown={blurOnEnter} />
