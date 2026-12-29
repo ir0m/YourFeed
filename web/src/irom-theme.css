@@ -4,10 +4,10 @@
   --irom-surface: #f6f8fb;
   --irom-raised: #e8eef7;
   --irom-border: #dbe2ed;
-  --irom-fg: #14243c;
+  --irom-fg: #161b22;
   --irom-muted: #58677c;
-  --irom-accent: #1d3f72;
+  --irom-accent: #24282f;
   --irom-accent-fg: #ffffff;
-  --irom-secondary: #345986;
-  --irom-radius: 8px;
+  --irom-secondary: #434d5b;
+  --irom-radius: 4px;
 }

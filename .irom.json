@@ -1,8 +1,40 @@
 {
   "org": "personal",
-  "theme": "navy",
+  "theme": "ink",
   "adapter": "feed",
   "snapshot": {
+    "id": "ink",
+    "name": "墨",
+    "radius": 4,
+    "light": {
+      "bg": "#ffffff",
+      "surface": "#f6f8fb",
+      "raised": "#e8eef7",
+      "border": "#dbe2ed",
+      "fg": "#161b22",
+      "muted": "#58677c",
+      "accent": "#24282f",
+      "accent-fg": "#ffffff",
+      "secondary": "#434d5b"
+    },
+    "dark": {
+      "bg": "#0d1421",
+      "surface": "#131f33",
+      "raised": "#1e304a",
+      "border": "#32435e",
+      "fg": "#ebf1fa",
+      "muted": "#a9b7cc",
+      "accent": "#dfe4ec",
+      "accent-fg": "#081729",
+      "secondary": "#a7c7ef"
+    }
+  },
+  "style_hash": "6534f6fd715fd92412dfdc58a2d5aa65dd455333804779f95aeca297eb64bb24",
+  "shared": {
+    "web/src/irom-ui.css": "9932946403f452453189e3784a82f86792b957ec68190b2442506fce33f068f6",
+    "docs/IROM.md": "357e624ec05eabcda70d1135ae8d639dfbc5ce1e123b5e6af05a99c13ea2f480"
+  },
+  "previous": {
     "id": "navy",
     "name": "紺",
     "radius": 8,
@@ -28,10 +60,5 @@
       "accent-fg": "#081729",
       "secondary": "#a7c7ef"
     }
-  },
-  "style_hash": "9df1d10b0a2a9694291f660c582c8481a2a94745b3e84d6d1fabdb2e72d98a29",
-  "shared": {
-    "web/src/irom-ui.css": "9932946403f452453189e3784a82f86792b957ec68190b2442506fce33f068f6",
-    "docs/IROM.md": "357e624ec05eabcda70d1135ae8d639dfbc5ce1e123b5e6af05a99c13ea2f480"
   }
 }
