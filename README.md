@@ -9,8 +9,9 @@
 | <img src="docs/images/timeline.png" width="280" alt="タイムライン"> | <img src="docs/images/detail.png" width="280" alt="詳細"> |
 
 - タイムライン：要約が新しい順に並びます。更新中は要約が1件できるたびに一番上へ加わり、読んでいる位置は動きません。表示期間を過ぎた投稿は消えます。
-- 詳細：投稿を押すと開きます。事実と解釈を分けて表示し、元の記事の題名、公開日、媒体へのリンクを載せます。
+- 詳細：投稿を押すと開きます。事実と解釈を分けて表示し、元の記事の題名、公開日、媒体へのリンクを載せます。下部の「Management のネタ帳へ送る」から、記事のタイトル・要約・URL を Management のネタ帳（`#/stock-draft`）へそのまま渡せます（ローカル起動時は `:8310`、それ以外のホストでは `:10001` を既定の送り先にします）。
 - 人物の投稿：名前と本文が出ます。押すと投稿した時刻とプロフィールが出ます。
+- デザイン・テーマ：`dev-blueprints` の `irom-theme.css`（墨・完全白黒、ライト/ダーク対応・角丸 `4px`）と `irom-ui.css`（4px スケール）を適用しています。
 
 写真は2026年11月に実際に更新した画面です。要約はAIが書いたものです。
 
@@ -233,6 +234,7 @@ systemctl --user enable --now yourfeed-web yourfeed-worker
 
 ```sh
 uv run pytest
+~/dev/core/dev-blueprints/scripts/prepare-web YourFeed   # フロントエンドの型検査・隔離ビルド確認
 ```
 
 `YOURFEED_TEST_DATABASE_URL` にテスト用のDBを指定すると、DBを使うテストも動きます。そのDBの中身は消えます。
