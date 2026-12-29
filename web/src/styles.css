@@ -7,15 +7,15 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --irom-bg: #0d1421;
-    --irom-surface: #131f33;
-    --irom-raised: #1e304a;
-    --irom-border: #32435e;
-    --irom-fg: #ebf1fa;
-    --irom-muted: #a9b7cc;
-    --irom-accent: #dfe4ec;
-    --irom-accent-fg: #081729;
-    --irom-secondary: #a7c7ef;
+    --irom-bg: #0a0a0a;
+    --irom-surface: #141414;
+    --irom-raised: #222222;
+    --irom-border: #333333;
+    --irom-fg: #f5f5f5;
+    --irom-muted: #a3a3a3;
+    --irom-accent: #ffffff;
+    --irom-accent-fg: #0a0a0a;
+    --irom-secondary: #cccccc;
   }
 }
 

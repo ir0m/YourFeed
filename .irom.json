@@ -8,6 +8,38 @@
     "radius": 4,
     "light": {
       "bg": "#ffffff",
+      "surface": "#f5f5f5",
+      "raised": "#eaeaea",
+      "border": "#d4d4d4",
+      "fg": "#111111",
+      "muted": "#595959",
+      "accent": "#111111",
+      "accent-fg": "#ffffff",
+      "secondary": "#404040"
+    },
+    "dark": {
+      "bg": "#0a0a0a",
+      "surface": "#141414",
+      "raised": "#222222",
+      "border": "#333333",
+      "fg": "#f5f5f5",
+      "muted": "#a3a3a3",
+      "accent": "#ffffff",
+      "accent-fg": "#0a0a0a",
+      "secondary": "#cccccc"
+    }
+  },
+  "style_hash": "5e3ed5d79407499638ca7d987a3a3a2657c622b4398f53472e2ade03f70d8ef5",
+  "shared": {
+    "web/src/irom-ui.css": "9932946403f452453189e3784a82f86792b957ec68190b2442506fce33f068f6",
+    "docs/IROM.md": "357e624ec05eabcda70d1135ae8d639dfbc5ce1e123b5e6af05a99c13ea2f480"
+  },
+  "previous": {
+    "id": "ink",
+    "name": "墨",
+    "radius": 4,
+    "light": {
+      "bg": "#ffffff",
       "surface": "#f6f8fb",
       "raised": "#e8eef7",
       "border": "#dbe2ed",
@@ -25,38 +57,6 @@
       "fg": "#ebf1fa",
       "muted": "#a9b7cc",
       "accent": "#dfe4ec",
-      "accent-fg": "#081729",
-      "secondary": "#a7c7ef"
-    }
-  },
-  "style_hash": "6534f6fd715fd92412dfdc58a2d5aa65dd455333804779f95aeca297eb64bb24",
-  "shared": {
-    "web/src/irom-ui.css": "9932946403f452453189e3784a82f86792b957ec68190b2442506fce33f068f6",
-    "docs/IROM.md": "357e624ec05eabcda70d1135ae8d639dfbc5ce1e123b5e6af05a99c13ea2f480"
-  },
-  "previous": {
-    "id": "navy",
-    "name": "紺",
-    "radius": 8,
-    "light": {
-      "bg": "#ffffff",
-      "surface": "#f6f8fb",
-      "raised": "#e8eef7",
-      "border": "#dbe2ed",
-      "fg": "#14243c",
-      "muted": "#58677c",
-      "accent": "#1d3f72",
-      "accent-fg": "#ffffff",
-      "secondary": "#345986"
-    },
-    "dark": {
-      "bg": "#0d1421",
-      "surface": "#131f33",
-      "raised": "#1e304a",
-      "border": "#32435e",
-      "fg": "#ebf1fa",
-      "muted": "#a9b7cc",
-      "accent": "#99bff5",
       "accent-fg": "#081729",
       "secondary": "#a7c7ef"
     }
