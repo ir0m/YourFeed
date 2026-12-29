@@ -1,59 +1,65 @@
 # YourFeed
 
-ジャンルごとにWebを検索し、見つけた記事をAIが要約して一つのタイムラインに並べます。架空の人物を作ると、その人物の投稿もAIが書いて混ぜます。検索には同梱の [SearXNG](https://docs.searxng.org/) を使います。
+ジャンルごとに Web を検索し、見つけた記事を AI が要約して 1 つのタイムラインに並べるセルフホスト型フィードリーダーです。架空の人物の投稿も混ぜられ、検索には同梱の [SearXNG](https://docs.searxng.org/) を使います。デザインは **Blueprints** の墨（完全白黒、ライト/ダーク対応・4px スケール）を適用しています。
 
 ## 画面
 
-| タイムライン | 詳細 |
+| タイムライン | 記事詳細（Management ネタ帳連携） |
 |---|---|
-| <img src="docs/images/timeline.png" width="280" alt="タイムライン"> | <img src="docs/images/detail.png" width="280" alt="詳細"> |
+| <img src="docs/images/timeline.png" width="440" alt="YourFeed タイムライン"> | <img src="docs/images/detail.png" width="440" alt="YourFeed 記事詳細ダイアログ"> |
 
-- タイムライン：要約が新しい順に並びます。更新中は要約が1件できるたびに一番上へ加わり、読んでいる位置は動きません。表示期間を過ぎた投稿は消えます。
-- 詳細：投稿を押すと開きます。事実と解釈を分けて表示し、元の記事の題名、公開日、媒体へのリンクを載せます。下部の「Management のネタ帳へ送る」から、記事のタイトル・要約・URL を Management のネタ帳（`#/stock-draft`）へそのまま渡せます（ローカル起動時は `:8310`、それ以外のホストでは `:10001` を既定の送り先にします）。
-- 人物の投稿：名前と本文が出ます。押すと投稿した時刻とプロフィールが出ます。
-- デザイン・テーマ：`dev-blueprints` の `irom-theme.css`（墨・完全白黒、ライト/ダーク対応・角丸 `4px`）と `irom-ui.css`（4px スケール）を適用しています。
+## クイックスタート
 
-写真は2026年11月に実際に更新した画面です。要約はAIが書いたものです。
+Docker・Docker Compose と、AI の接続先（OpenAI 互換 API / Claude API / Claude・Codex・Gemini CLI のいずれか 1 つ）が必要です。
 
-## 必要なもの
-
-- Docker と Docker Compose
-- AIの接続先のどれか一つ
-  - OpenAI互換API（OpenAI、Gemini、OpenRouter、Ollama など）
-  - Claude API
-  - Claude・ChatGPT のサブスクリプション、Gemini Code Assist（Claude Code・Codex・Gemini CLI を使う）
-
-## 起動
+**1. 入れる**
 
 ```sh
-git clone https://github.com/ir0m/YourFeed.git
-cd YourFeed
+git clone https://github.com/ir0m/YourFeed.git ~/dev/core/YourFeed
+cd ~/dev/core/YourFeed
 cp .env.example .env
 ```
 
-`.env` に次を書きます。
+**2. `.env` に書く**
 
 - `POSTGRES_PASSWORD`: 英数字のパスワード
-- `SEARXNG_SECRET`: 長いランダムな文字列（`openssl rand -hex 32` など）
-- 使うAIのURLとキー。サブスクリプションを使うときは、使うCLI（「AIの接続先」）
+- `SEARXNG_SECRET`: ランダム文字列（`openssl rand -hex 32` など）
+- 使う AI の URL・API キー、またはサブスクリプション CLI 指定（`YOURFEED_CLIS`）
+
+**3. 起動する**
 
 ```sh
 docker compose up -d --build
 ```
 
-http://localhost:8000 を開き、右上の「設定」で次の順に決めます。
+`http://localhost:8000` を開き、右上の「設定」で ①AI 接続先とモデル → ②ジャンル追加 → ③比率を決めて「今すぐ更新」を押します（1 回の更新は数分〜30 分、要約できた順にタイムラインへ表示されます）。
 
-1. 「AI」で接続先とモデルを選ぶ
-2. 「ジャンルを追加」で名前を入れて保存する
-3. ジャンルの比率を決めて「今すぐ更新」を押す
+## 主な機能
 
-1回の更新には数分から30分ほどかかります。要約ができた記事から順にタイムラインに出ます。以後は更新間隔ごとに自動で更新されます。
+- **タイムライン**: 要約が新しい順に並び、更新中も読んでいる位置を保ちながら先頭へ追加。表示期間を過ぎた投稿は自動削除されます。
+- **記事詳細＆Management 連携**: 事実と解釈を分けて表示し、元記事リンクを掲載。下部の **「Management のネタ帳へ送る」** ボタンでタイトル・要約・URL を **Management** の `#/stock-draft` へそのまま送れます（ローカル起動時は `:8310`、それ以外のホストでは `:10001` を既定宛先にします）。
+- **架空の人物の投稿**: プロフィール・話題・口調を設定すると、直近 20 件の重複を避けつつタイムラインへ投稿を混ぜられます。
+- **複数 AI・自動フォールバック**: OpenAI 互換 API・Claude API・Claude Code・Codex・Gemini CLI に対応し、上限や障害時は最大 4 件の切り替え先へ自動退避します。
+- **デザイン・テーマ**: **Blueprints** の `irom-theme.css`（墨・完全白黒、ライト/ダーク対応・角丸 `4px`）と `irom-ui.css` を適用しています。
 
-## 設定
+## コマンド・設定
+
+### コマンド一覧
+
+| 用途 | コマンド |
+|---|---|
+| 起動・再ビルド | `docker compose up -d --build` |
+| 停止 / データ・CLI ログイン含め削除 | `docker compose down` / `docker compose down -v` |
+| Docker なしで Web 起動 | `uv run uvicorn yourfeed.main:app --host 127.0.0.1 --port 8000` |
+| Docker なしで更新ワーカー実行（1 回のみは `--once`） | `uv run python -m yourfeed.worker [--once]` |
+| バックエンドテスト | `uv run pytest` |
+| フロントエンド型検査・隔離ビルド | `~/dev/core/dev-blueprints/scripts/prepare-web YourFeed` |
+
+### 画面設定と詳細仕様
 
 | 設定 | ジャンルの編集 |
 |---|---|
-| <img src="docs/images/settings.png" width="280" alt="設定"> | <img src="docs/images/genre.png" width="280" alt="ジャンルの編集"> |
+| <img src="docs/images/settings.png" width="440" alt="設定"> | <img src="docs/images/genre.png" width="440" alt="ジャンルの編集"> |
 
 設定:
 
@@ -196,7 +202,9 @@ AIは1件につき1〜2回呼びます（50件の更新で90回ほど）。サ�
 | `YOURFEED_ALLOW_PRIVATE_URLS` | `1` でLAN内やlocalhostのページも読む |
 | `YOURFEED_CLIS` | Dockerのイメージに入れるCLI（`claude`、`codex`、`gemini` をカンマ区切り） |
 
-## 更新・停止
+## 運用・テスト
+
+### 更新・停止
 
 ```sh
 git pull && docker compose up -d --build   # 更新
@@ -230,7 +238,7 @@ systemctl --user daemon-reload
 systemctl --user enable --now yourfeed-web yourfeed-worker
 ```
 
-## テスト
+### テスト
 
 ```sh
 uv run pytest
