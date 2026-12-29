@@ -9,6 +9,15 @@ const IDLE_MS = 60 * 1000
 const dateFormat = new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 'numeric', day: 'numeric' })
 const timeFormat = new Intl.DateTimeFormat('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
 
+function managementStockUrl(title: string, summary: string, url?: string) {
+  const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost'
+  const port = isLocal ? '8310' : '10001'
+  const origin = `${location.protocol}//${location.hostname}:${port}`
+  const params = new URLSearchParams({ kind: 'note', title: title.slice(0, 180), summary: summary.slice(0, 800) })
+  if (url) params.set('url', url)
+  return `${origin}/#/stock-draft?${params.toString()}`
+}
+
 function DetailDialog({ id, onClose, onClosed }: { id: string | null; onClose: () => void; onClosed: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [detail, setDetail] = useState<Detail | null>(null)
@@ -45,6 +54,11 @@ function DetailDialog({ id, onClose, onClosed }: { id: string | null; onClose: (
         <p>{timeFormat.format(new Date(detail.added_at))}</p>
         {detail.profile && <p className="post-text">{detail.profile}</p>}
       </div>
+      <div className="detail-actions">
+        <a className="ir-action" href={managementStockUrl(detail.author, detail.body)} target="_blank" rel="noopener noreferrer">
+          Management のネタ帳へ送る
+        </a>
+      </div>
     </>}
     {state === 'ready' && detail?.kind === 'article' && <>
       <h2 id="detail-title">{detail.title}</h2>
@@ -57,6 +71,11 @@ function DetailDialog({ id, onClose, onClosed }: { id: string | null; onClose: (
         {detail.published_at && <p>{dateFormat.format(new Date(detail.published_at))}</p>}
         <p>{detail.original_title}</p>
         <p><a href={detail.url} target="_blank" rel="noopener noreferrer">{detail.source} ↗</a></p>
+      </div>
+      <div className="detail-actions">
+        <a className="ir-action" href={managementStockUrl(detail.title, detail.facts, detail.url)} target="_blank" rel="noopener noreferrer">
+          Management のネタ帳へ送る
+        </a>
       </div>
     </>}
   </dialog>
@@ -161,7 +180,13 @@ export default function Timeline({ path }: { path: string }) {
   }
 
   return <main className="page" aria-busy={busy}>
-    <nav className="top"><Link to="/settings">設定</Link></nav>
+    <nav className="top"><span className="brand">YourFeed</span><Link to="/settings">設定</Link></nav>
+    {cards.length === 0 && !busy && !error && (
+      <div className="ir-empty">
+        <p>表示する記事はまだありません。</p>
+        <p><Link to="/settings">設定からジャンルを追加して更新する</Link></p>
+      </div>
+    )}
     <section className="cards">
       {cards.map((card) => <article className="card" key={card.id}>
         <button className="card-open" onClick={(event) => open(card.id, event.currentTarget)}>
